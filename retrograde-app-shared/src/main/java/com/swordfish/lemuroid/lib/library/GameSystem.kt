@@ -660,6 +660,29 @@ data class GameSystem(
                                     0 to arrayListOf(ControllerConfigs.GBA),
                                 ),
                         ),
+                        SystemCoreConfig(
+                            CoreID.GPSP,
+                            exposedSettings =
+                                listOf(
+                                    ExposedSetting(
+                                        "alpha_netplay",
+                                        R.string.setting_alpha_netplay,
+                                        arrayListOf(
+                                            ExposedSetting.Value("off", R.string.value_alpha_netplay_off),
+                                            ExposedSetting.Value("host", R.string.value_alpha_netplay_host),
+                                            ExposedSetting.Value("join", R.string.value_alpha_netplay_join),
+                                        ),
+                                    ),
+                                ),
+                            defaultSettings =
+                                listOf(
+                                    CoreVariable("gpsp_serial", "rfu"),
+                                ),
+                            controllerConfigs =
+                                hashMapOf(
+                                    0 to arrayListOf(ControllerConfigs.GBA),
+                                ),
+                        ),
                     ),
                     uniqueExtensions = listOf("gba"),
                 ),

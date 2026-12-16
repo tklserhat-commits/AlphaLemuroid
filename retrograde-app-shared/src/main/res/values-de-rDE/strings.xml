@@ -118,4 +118,8 @@
     <string name="value_handy_rot_none">0</string>
     <string name="value_handy_rot_90">90</string>
     <string name="value_handy_rot_270">270</string>
+    <string name="setting_alpha_netplay">WLAN-Multiplayer</string>
+    <string name="value_alpha_netplay_off">Aus</string>
+    <string name="value_alpha_netplay_host">Hosten</string>
+    <string name="value_alpha_netplay_join">Beitreten</string>
 </resources>

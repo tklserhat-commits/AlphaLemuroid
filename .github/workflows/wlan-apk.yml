@@ -1,0 +1,54 @@
+name: WLAN Multiplayer APK
+on:
+  push:
+    branches: [ wlan-multiplayer ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/LibretroDroid
+          ref: wlan-multiplayer
+          path: .engine
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - name: Build engine
+        working-directory: .engine
+        run: |
+          chmod +x gradlew
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "cmake;3.22.1" "ndk;26.1.10909125" > /dev/null || true
+          ./gradlew :libretrodroid:publishToMavenLocal -Pversion=wlan-local --stacktrace
+      - name: Build gpSP
+        run: |
+          git clone --depth 1 https://github.com/libretro/gpsp "$RUNNER_TEMP/gpsp"
+          "$ANDROID_HOME/ndk/26.1.10909125/ndk-build" -C "$RUNNER_TEMP/gpsp/jni" -j4 APP_ABI="arm64-v8a armeabi-v7a x86 x86_64" APP_SUPPORT_FLEXIBLE_PAGE_SIZES=true
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            mkdir -p "lemuroid-app/src/main/jniLibs/$abi"
+            cp "$RUNNER_TEMP/gpsp/libs/$abi/libretro.so" "lemuroid-app/src/main/jniLibs/$abi/libgpsp_libretro_android.so"
+          done
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :lemuroid-app:assembleAlphaFreeBundleDebug --stacktrace
+      - name: Collect APK
+        run: |
+          apk=$(find lemuroid-app/build/outputs/apk/alphaFreeBundle/debug -name '*.apk' | head -1)
+          cp "$apk" AlphaLemuroid-WLAN.apk
+      - name: Publish as pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: wlan-test-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: AlphaLemuroid WLAN Test ${{ github.run_number }}
+          prerelease: true
+          files: AlphaLemuroid-WLAN.apk

@@ -38,6 +38,11 @@ enum class CoreID(
         "Gambatte",
         "libgambatte_libretro_android.so",
     ),
+    GPSP(
+        "gpsp",
+        "gpSP (WLAN)",
+        "libgpsp_libretro_android.so",
+    ),
     MGBA(
         "mgba",
         "mGBA",

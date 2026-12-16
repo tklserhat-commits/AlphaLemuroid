@@ -563,4 +563,8 @@
     <string name="value_bluemsx_rtc_host">Host Clock</string>
     <string name="value_bluemsx_rtc_fixed">Fixed Epoch</string>
 
+    <string name="setting_alpha_netplay">WLAN multiplayer</string>
+    <string name="value_alpha_netplay_off">Off</string>
+    <string name="value_alpha_netplay_host">Host</string>
+    <string name="value_alpha_netplay_join">Join</string>
 </resources>
