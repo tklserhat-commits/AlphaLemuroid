@@ -27,7 +27,7 @@ jobs:
         run: |
           chmod +x gradlew
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "cmake;3.22.1" "ndk;26.1.10909125" > /dev/null || true
-          ./gradlew :libretrodroid:publishToMavenLocal -Pversion=wlan-local --stacktrace
+          for try in 1 2 3; do ./gradlew :libretrodroid:publishToMavenLocal -Pversion=wlan-local --stacktrace && break; [ $try = 3 ] && exit 1; sleep 90; done
       - name: Build gpSP
         run: |
           git clone --depth 1 https://github.com/libretro/gpsp "$RUNNER_TEMP/gpsp"
@@ -39,7 +39,7 @@ jobs:
       - name: Build APK
         run: |
           chmod +x gradlew
-          ./gradlew :lemuroid-app:assembleAlphaFreeBundleDebug --stacktrace
+          for try in 1 2 3; do ./gradlew :lemuroid-app:assembleAlphaFreeBundleDebug --stacktrace && break; [ $try = 3 ] && exit 1; sleep 90; done
       - name: Collect APK
         run: |
           apk=$(find lemuroid-app/build/outputs/apk/alphaFreeBundle/debug -name '*.apk' | head -1)
