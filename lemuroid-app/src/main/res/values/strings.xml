@@ -1330,4 +1330,8 @@
     <string name="threeds_nand_import_blocked_game">Close the running game before updating 3DS system files</string>
     <string name="threeds_nand_import_failed">3DS import failed: %1$s</string>
 
+    <string name="netplay_status_connected">Connected to other player</string>
+    <string name="netplay_status_lost">Connection lost</string>
+    <string name="netplay_status_waiting">Waiting for other player…</string>
+    <string name="netplay_status_searching">Searching for host…</string>
 </resources>

@@ -131,6 +131,29 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             startGameLoading(pendingLoadSave)
         }
 
+    private fun observeNetplayStatus() {
+        if (systemCoreConfig.coreID != com.swordfish.lemuroid.lib.library.CoreID.GPSP) return
+        launchOnState(Lifecycle.State.RESUMED) {
+            var last = 0
+            while (true) {
+                val status = com.swordfish.libretrodroid.LibretroDroid.getNetplayStatus()
+                if (status != last) {
+                    val message =
+                        when {
+                            status == 3 -> R.string.netplay_status_connected
+                            last == 3 -> R.string.netplay_status_lost
+                            status == 1 -> R.string.netplay_status_waiting
+                            status == 2 -> R.string.netplay_status_searching
+                            else -> null
+                        }
+                    message?.let { displayToast(it) }
+                    last = status
+                }
+                delay(500)
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -191,6 +214,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         }
 
         initialiseFlows()
+        observeNetplayStatus()
 
         maybeRequestMicPermissionAndLoad(requestLoadSave)
 

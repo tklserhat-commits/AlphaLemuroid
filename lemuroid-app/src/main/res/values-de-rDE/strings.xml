@@ -182,4 +182,8 @@
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
+    <string name="netplay_status_connected">Verbunden</string>
+    <string name="netplay_status_lost">Verbindung getrennt</string>
+    <string name="netplay_status_waiting">Warte auf Mitspieler…</string>
+    <string name="netplay_status_searching">Suche Host…</string>
 </resources>
