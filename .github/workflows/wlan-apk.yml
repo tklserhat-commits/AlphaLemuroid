@@ -16,14 +16,14 @@ jobs:
         with:
           repository: ${{ github.repository_owner }}/LibretroDroid
           ref: wlan-multiplayer
-          path: .engine
+          path: engine
           submodules: recursive
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: temurin
       - name: Build engine
-        working-directory: .engine
+        working-directory: engine
         run: |
           chmod +x gradlew
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "cmake;3.22.1" "ndk;26.1.10909125" > /dev/null || true
